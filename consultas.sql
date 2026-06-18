@@ -68,10 +68,25 @@ WHERE nombre_torneo = 'Copa Sudamericana' AND temporada = 2016;
 
 -- ◦ Desregistrar a un usuario de la aplicación (dar un ejemplo).
 
+INSERT INTO usuario (email, nombre, nacionalidad) VALUES
+('burton1tim@gmail.com', 'Tim Burton', 'Argentina');
 
+DELETE FROM usuario
+WHERE email = 'burton1tim@gmail.com';
 
 
 -- ◦ Mostrar los torneos más populares basandose en la cantidad de usuarios pronosticadores que posee dicho torneo.
-
-
+WITH usuarios_torneo AS (
+    SELECT id_torneo, nombre_torneo, temporada, COUNT(DISTINCT email) AS cantidad_usuarios
+    FROM torneo t
+    JOIN partido m ON m.id_torneo = t.id_torneo 
+    JOIN pronostico p ON p.fecha_partido = m.fecha AND p.equipo_local = m.equipo_local AND p.equipo_visitante = m.equipo_visitante
+)
+SELECT nombre_torneo, temporada
+FROM usuarios_torneo
+WHERE cantidad_usuarios = (
+    SELECT MAX(cantidad_usuarios)
+    FROM usuarios_torneo
+    GROUP BY id_torneo
+); 
 
