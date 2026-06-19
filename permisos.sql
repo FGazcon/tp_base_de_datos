@@ -1,3 +1,5 @@
+SET search_path TO app_pronosticos;
+
 CREATE ROLE administrador;
 CREATE ROLE usuario;
 
