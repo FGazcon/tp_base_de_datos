@@ -23,6 +23,11 @@ INSERT INTO pronostico (fecha_partido, equipo_local, equipo_visitante, email, re
 INSERT INTO partido (fecha, equipo_local, equipo_visitante, goles_local, goles_visitante, id_torneo) VALUES
 ('2016-07-20', 'Independiente del Valle', 'Atletico Nacional', 1, 1, 5);
 
+UPDATE partido SET goles_local = 2, goles_visitante = 1, 
+WHERE fecha = '2016-07-27'
+AND equipo_local = 'Atletico Nacional'
+AND equipo_visitante = 'Independiente';
+
 
 -- ◦ Listar todos los usuarios de la aplicación
 

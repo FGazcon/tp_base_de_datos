@@ -10,3 +10,4 @@ GRANT SELECT ON partido TO usuario;
 GRANT INSERT ON pronostico TO usuario;
 GRANT SELECT ON pronostico TO usuario;
 GRANT UPDATE ON pronostico TO usuario;
+GRANT USAGE ON SCHEMA app_pronosticos TO usuario;

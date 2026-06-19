@@ -31,8 +31,8 @@ CREATE TABLE partido (
     fecha DATE NOT NULL,
     equipo_local VARCHAR(32) NOT NULL,
     equipo_visitante VARCHAR(32) NOT NULL,
-    goles_local INT NOT NULL CHECK (goles_local >= 0),
-    goles_visitante INT NOT NULL CHECK (goles_visitante >= 0),
+    goles_local INT CHECK (goles_local >= 0),
+    goles_visitante INT CHECK (goles_visitante >= 0),
     id_torneo INT NOT NULL,
     PRIMARY KEY (fecha, equipo_local, equipo_visitante),
     FOREIGN KEY (id_torneo) REFERENCES torneo(id_torneo) ON DELETE CASCADE
