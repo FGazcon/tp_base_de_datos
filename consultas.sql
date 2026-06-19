@@ -1,3 +1,5 @@
+SET search_path TO app_pronosticos;
+
 -- ◦ Registrar un torneo
 
 INSERT INTO torneo (nombre_torneo, temporada) VALUES
@@ -13,13 +15,13 @@ INSERT INTO partido (fecha, equipo_local, equipo_visitante, goles_local, goles_v
 -- ◦ Registrar un pronóstico deportivo
 
 INSERT INTO pronostico (fecha_partido, equipo_local, equipo_visitante, email, resultado_local, resultado_vis) VALUES
-('2016-27-07', 'Atletico Nacional', 'Independiente del Valle', 'joseriosc@outlook.com', 1, 0);
+('2016-07-27', 'Atletico Nacional', 'Independiente del Valle', 'joseriosc@outlook.com', 1, 0);
  
 
  -- ◦ Registar un resultado de partido
 
 INSERT INTO partido (fecha, equipo_local, equipo_visitante, goles_local, goles_visitante, id_torneo) VALUES
-('2016-07-20', 'Independiente del Valle', 'Atletico Nacional' 1, 1, 5);
+('2016-07-20', 'Independiente del Valle', 'Atletico Nacional', 1, 1, 5);
 
 
 -- ◦ Listar todos los usuarios de la aplicación
@@ -36,18 +38,18 @@ FROM partido;
 
 -- ◦ Listar los aciertos por usuario.
 
-SELECT email, COUNT(*) AS aciertos
+SELECT u.email, COUNT(*) AS aciertos
 FROM usuario u 
-JOIN pronostico p ON u.email = p.email
-JOIN partido m ON m.fecha = p.fecha_partido AND m.equipo_local = p.equipo_local AND m.equipo_visitante = m.equipo_visitante
-WHERE resultado_local = goles_local AND resultado_vis = goles_visitante
-GROUP BY email
+LEFT JOIN pronostico p ON u.email = p.email
+JOIN partido m ON m.fecha = p.fecha_partido AND m.equipo_local = p.equipo_local AND m.equipo_visitante = p.equipo_visitante
+WHERE p.resultado_local = m.goles_local AND p.resultado_vis = m.goles_visitante
+GROUP BY u.email
 ORDER BY aciertos DESC;
 
 
 -- ◦ Contabilizar la cantidad de usuarios, agrupados por país.
 
-SELECT email, nacionalidad, COUNT(*) AS cantidad
+SELECT nacionalidad, COUNT(*) AS cantidad
 FROM usuario 
 GROUP BY nacionalidad
 ORDER BY cantidad DESC;
@@ -77,16 +79,16 @@ WHERE email = 'burton1tim@gmail.com';
 
 -- ◦ Mostrar los torneos más populares basandose en la cantidad de usuarios pronosticadores que posee dicho torneo.
 WITH usuarios_torneo AS (
-    SELECT id_torneo, nombre_torneo, temporada, COUNT(DISTINCT email) AS cantidad_usuarios
+    SELECT t.id_torneo, t.nombre_torneo, t.temporada, COUNT(DISTINCT p.email) AS cantidad_usuarios
     FROM torneo t
     JOIN partido m ON m.id_torneo = t.id_torneo 
     JOIN pronostico p ON p.fecha_partido = m.fecha AND p.equipo_local = m.equipo_local AND p.equipo_visitante = m.equipo_visitante
+    GROUP BY t.id_torneo, t.nombre_torneo, t.temporada
 )
 SELECT nombre_torneo, temporada
 FROM usuarios_torneo
 WHERE cantidad_usuarios = (
     SELECT MAX(cantidad_usuarios)
     FROM usuarios_torneo
-    GROUP BY id_torneo
-); 
+);
 

@@ -1,3 +1,5 @@
+SET search_path TO app_pronosticos;
+
 INSERT INTO torneo (nombre_torneo, temporada) VALUES
 ('Liga Profesional', 2026),
 ('Copa Argentina', 2026),
@@ -10,7 +12,7 @@ INSERT INTO usuario (email, nombre, nacionalidad) VALUES
 ('felipegazcon@gmail.com', 'Felipe Gazcon', 'Argentina'),
 ('perezalberto1@hotmail.com', 'Alberto Perez', 'Uruguay'),
 ('joseriosc@outlook.com', 'Josefina Rios', 'Argentina'),
-('alvarezguada@.com', 'Guadalupe Alvarez', 'Paraguay'),
+('alvarezguada@yahoo.com', 'Guadalupe Alvarez', 'Paraguay'),
 ('fortricardo@hotmail.com', 'Ricardo Fort', 'Argentina'),
 ('catalina167@yahoo.com', 'Catalina Soledad', 'Chile');
 
@@ -33,7 +35,7 @@ INSERT INTO partido (fecha, equipo_local, equipo_visitante, goles_local, goles_v
 ('2026-05-23', 'Independiente', 'River', 0, 2, 1),
 ('2026-05-30', 'Racing', 'Independiente', 1, 0, 1),
 ('2026-06-06', 'River', 'Independiente', 2, 0, 1),
-('2026-06-13', 'Racing', 'River', 0, 4, 1);
+('2026-06-13', 'Racing', 'River', 0, 4, 1),
 ('2022-08-09', 'Gimnasia LP', 'Patronato', 1, 2, 2),
 ('2022-08-10', 'Agropecuario', 'Boca', 0, 1, 2),
 ('2022-08-17', 'River Plate', 'Defensa y Justicia', 4, 0, 2),
@@ -78,7 +80,7 @@ INSERT INTO partido (fecha, equipo_local, equipo_visitante, goles_local, goles_v
 ('2014-07-22', 'Nacional', 'Defensor Sporting', 2, 0, 3),
 ('2014-07-29', 'Defensor Sporting', 'Nacional', 0, 1, 3),
 ('2014-08-06', 'Nacional', 'San Lorenzo', 1, 1, 3),
-('2014-08-13', 'San Lorenzo', 'Nacional', 1, 0, 3);
+('2014-08-13', 'San Lorenzo', 'Nacional', 1, 0, 3),
 ('2025-02-15', 'San Lorenzo', 'Boca', 3, 1, 4),
 ('2025-02-22', 'River', 'Boca', 2, 1, 4),
 ('2025-03-01', 'Racing', 'Boca', 1, 1, 4),
@@ -138,7 +140,7 @@ INSERT INTO pronostico (fecha_partido, equipo_local, equipo_visitante, email, re
 ('2022-09-07', 'Quilmes', 'Deportivo Madryn', 'felipegazcon@gmail.com', 2, 0),
 ('2022-09-07', 'Racing Club', 'Talleres', 'felipegazcon@gmail.com', 1, 2),
 ('2022-09-27', 'Banfield', 'Godoy Cruz', 'felipegazcon@gmail.com', 1, 0),
-('2022-09-28', 'Independiente', 'Talleres', 'felipegazcon@gmail.com', 1, 1);
+('2022-09-28', 'Independiente', 'Talleres', 'felipegazcon@gmail.com', 1, 1),
 ('2022-08-09', 'Gimnasia LP', 'Patronato', 'emanuelsagman@gmail.com', 0, 1),
 ('2022-08-10', 'Agropecuario', 'Boca', 'emanuelsagman@gmail.com', 0, 2),
 ('2022-08-17', 'River Plate', 'Defensa y Justicia', 'emanuelsagman@gmail.com', 2, 0),
@@ -148,7 +150,7 @@ INSERT INTO pronostico (fecha_partido, equipo_local, equipo_visitante, email, re
 ('2022-09-07', 'Quilmes', 'Deportivo Madryn', 'emanuelsagman@gmail.com', 1, 0),
 ('2022-09-07', 'Racing Club', 'Talleres', 'emanuelsagman@gmail.com', 0, 1),
 ('2022-09-27', 'Banfield', 'Godoy Cruz', 'emanuelsagman@gmail.com', 2, 1),
-('2022-09-28', 'Independiente', 'Talleres', 'emanuelsagman@gmail.com', 0, 0);
+('2022-09-28', 'Independiente', 'Talleres', 'emanuelsagman@gmail.com', 0, 0),
 ('2025-02-15', 'San Lorenzo', 'Boca', 'emanuelsagman@gmail.com', 3, 0),
 ('2025-02-22', 'River', 'Boca', 'emanuelsagman@gmail.com', 2, 1),
 ('2025-03-01', 'Racing', 'Boca', 'emanuelsagman@gmail.com', 1, 1),
@@ -179,16 +181,16 @@ INSERT INTO pronostico (fecha_partido, equipo_local, equipo_visitante, email, re
 ('2025-03-01', 'Racing', 'Boca', 'joseriosc@outlook.com', 0, 1),
 ('2025-03-08', 'Independiente', 'Boca', 'joseriosc@outlook.com', 1, 2),
 ('2025-03-15', 'Boca', 'San Lorenzo', 'joseriosc@outlook.com', 0, 2),
-('2022-09-01', 'Independiente', 'Velez Sarsfield', 'alvarezguada@.com', 2, 0),
-('2022-09-07', 'Quilmes', 'Deportivo Madryn', 'alvarezguada@.com', 1, 0),
-('2022-09-07', 'Racing Club', 'Talleres', 'alvarezguada@.com', 1, 2),
-('2022-09-27', 'Banfield', 'Godoy Cruz', 'alvarezguada@.com', 1, 1),
-('2022-09-28', 'Independiente', 'Talleres', 'alvarezguada@.com', 0, 1),
-('2014-05-07', 'San Lorenzo', 'Cruzeiro', 'alvarezguada@.com', 2, 0),
-('2014-05-14', 'Cruzeiro', 'San Lorenzo', 'alvarezguada@.com', 1, 1),
-('2014-05-08', 'Bolivar', 'Lanus', 'alvarezguada@.com', 2, 1),
-('2014-05-15', 'Lanus', 'Bolivar', 'alvarezguada@.com', 1, 0),
-('2014-05-06', 'Defensor Sporting', 'Atletico Nacional', 'alvarezguada@.com', 1, 0),
+('2022-09-01', 'Independiente', 'Velez Sarsfield', 'alvarezguada@yahoo.com', 2, 0),
+('2022-09-07', 'Quilmes', 'Deportivo Madryn', 'alvarezguada@yahoo.com', 1, 0),
+('2022-09-07', 'Racing Club', 'Talleres', 'alvarezguada@yahoo.com', 1, 2),
+('2022-09-27', 'Banfield', 'Godoy Cruz', 'alvarezguada@yahoo.com', 1, 1),
+('2022-09-28', 'Independiente', 'Talleres', 'alvarezguada@yahoo.com', 0, 1),
+('2014-05-07', 'San Lorenzo', 'Cruzeiro', 'alvarezguada@yahoo.com', 2, 0),
+('2014-05-14', 'Cruzeiro', 'San Lorenzo', 'alvarezguada@yahoo.com', 1, 1),
+('2014-05-08', 'Bolivar', 'Lanus', 'alvarezguada@yahoo.com', 2, 1),
+('2014-05-15', 'Lanus', 'Bolivar', 'alvarezguada@yahoo.com', 1, 0),
+('2014-05-06', 'Defensor Sporting', 'Atletico Nacional', 'alvarezguada@yahoo.com', 1, 0),
 ('2025-03-22', 'Boca', 'River', 'fortricardo@hotmail.com', 1, 2),
 ('2025-03-29', 'Boca', 'Racing', 'fortricardo@hotmail.com', 2, 1),
 ('2025-04-05', 'Boca', 'Independiente', 'fortricardo@hotmail.com', 2, 2),

@@ -1,6 +1,6 @@
 CREATE SCHEMA app_pronosticos;  
 
-SET search_path TO pronosticos;
+SET search_path TO app_pronosticos;
 
 CREATE TABLE usuario (
     email VARCHAR(32) NOT NULL CHECK (email LIKE '%@%.%'),
@@ -35,7 +35,7 @@ CREATE TABLE partido (
     goles_visitante INT NOT NULL CHECK (goles_visitante >= 0),
     id_torneo INT NOT NULL,
     PRIMARY KEY (fecha, equipo_local, equipo_visitante),
-    FOREIGN KEY (id_torneo) REFERENCES torneo(id_torneo)
+    FOREIGN KEY (id_torneo) REFERENCES torneo(id_torneo) ON DELETE CASCADE
 );
 
 CREATE TABLE pronostico (
@@ -46,6 +46,6 @@ CREATE TABLE pronostico (
     resultado_local INT NOT NULL CHECK (resultado_local >= 0),
     resultado_vis INT NOT NULL CHECK (resultado_vis >= 0),
     PRIMARY KEY (email, fecha_partido, equipo_local, equipo_visitante),
-    FOREIGN KEY (fecha_partido, equipo_local, equipo_visitante) REFERENCES partido(fecha, equipo_local, equipo_visitante),
-    FOREIGN KEY (email) REFERENCES usuario(email) 
+    FOREIGN KEY (fecha_partido, equipo_local, equipo_visitante) REFERENCES partido(fecha, equipo_local, equipo_visitante) ON DELETE CASCADE,
+    FOREIGN KEY (email) REFERENCES usuario(email) ON DELETE CASCADE 
 );
