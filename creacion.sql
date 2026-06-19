@@ -17,7 +17,6 @@ CREATE TABLE usuario (
         'Bolivia',
         'Paraguay'
     )),
-    aciertos INT DEFAULT 0,
     ingresos INT DEFAULT 0,
     PRIMARY KEY (email)
 );
